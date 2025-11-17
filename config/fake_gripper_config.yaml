@@ -1,0 +1,28 @@
+# Fake Gripper Controller 配置文件
+
+# 夹爪角度参数 (度)
+grip_angle: 90.0           # 抓取角度
+release_angle: 0.0         # 释放角度
+grip_success_threshold: 60.0  # 抓取成功判定阈值
+
+# 动作耗时 (秒)
+move_duration: 1.0         # 舵机移动耗时
+
+# Action 返回结果配置
+grip_cmd_success: true     # 抓取指令是否成功 (true/false)
+release_cmd_success: true  # 释放指令是否成功 (true/false)
+
+# 抓取成功模拟
+simulate_grip_success: true   # 是否模拟抓取成功 (true=有球, false=无球)
+grip_success_probability: 1.0  # 抓取成功概率 (0.0-1.0)
+
+# 状态发布频率 (Hz)
+status_publish_rate: 1.0
+
+# GUI 配置
+gui_enabled: true          # 是否启用GUI
+gui_update_rate: 10.0      # GUI更新频率 (Hz)
+
+# 日志配置
+log_interval: 5.0          # 状态日志输出间隔 (秒)
+verbose_logging: false     # 是否输出详细日志

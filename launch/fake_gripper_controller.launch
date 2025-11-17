@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<launch>
+    <!-- Fake Gripper Controller Launch File -->
+    
+    <arg name="gui" default="true" doc="Enable GUI monitor"/>
+    <arg name="config_file" default="$(find fake_gripper_controller)/config/fake_gripper_config.yaml"/>
+    
+    <!-- Main Controller Node -->
+    <node name="fake_gripper_controller" pkg="fake_gripper_controller" type="fake_gripper_controller_node.py" output="screen">
+        <!-- Load config parameters -->
+        <rosparam command="load" file="$(arg config_file)"/>
+    </node>
+    
+    <!-- GUI Monitor (optional) -->
+    <node if="$(arg gui)" name="fake_gripper_gui" pkg="fake_gripper_controller" type="fake_gripper_gui.py" output="screen"/>
+    
+</launch>
